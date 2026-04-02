@@ -35,7 +35,7 @@ function App() {
           <Route element={<ProtectedRoute adminOnly />}>
             <Route path="/admin/products" element={<AdminDashboard />} />
             <Route path="/admin/products/new" element={<ProductForm />} />
-            <Route path="/admin/products/:id/edit" element={<ProductForm />} />
+            <Route path="/admin/products/:id" element={<ProductForm />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

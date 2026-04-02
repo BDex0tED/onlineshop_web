@@ -17,7 +17,6 @@ export const Home = () => {
       setLoading(true);
       setError(null);
       const res = await api.getProducts();
-      // take first 4 as featured
       setFeatured(res.data.slice(0, 4));
     } catch (err) {
       setError(err.message || 'Failed to fetch featured products');
@@ -32,20 +31,19 @@ export const Home = () => {
 
   return (
     <div className="flex flex-col flex-grow">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white py-24 sm:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1920&auto=format&fit=crop')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+      <section className="bg-slate-950 text-white py-24 sm:py-32 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1920&auto=format&fit=crop')] bg-cover bg-center opacity-50"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6">
-            Elevate Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-cyan-200">Style.</span>
+            Online Shop
           </h1>
           <p className="mt-4 text-xl sm:text-2xl text-blue-100 max-w-3xl mx-auto mb-10 opacity-90 font-light">
-            Discover the latest trends in fashion, electronics, and exclusive gear. 
+            Discover the latest trends in fashion, electronics, and exclusive gear.
             Premium quality meets unbeatable prices.
           </p>
           <div className="flex justify-center gap-4">
             <Link to="/products">
-              <Button size="lg" className="bg-white text-blue-800 hover:bg-blue-50 hover:text-blue-900 font-bold px-10 py-4 h-auto text-lg rounded-full shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 font-bold px-10 py-4 h-auto text-lg rounded-full shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 border-none">
                 Shop Now <ArrowRight className="ml-2 h-5 w-5 inline" />
               </Button>
             </Link>
@@ -53,7 +51,6 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Features Section */}
       <section className="py-16 bg-white shrink-0 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -82,7 +79,6 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Featured Products */}
       <section className="py-20 flex-grow bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row justify-between items-center sm:items-end mb-12 gap-4 text-center sm:text-left">
@@ -111,7 +107,7 @@ export const Home = () => {
               ))}
             </div>
           )}
-          
+
           <div className="mt-12 sm:hidden text-center">
             <Link to="/products">
               <Button variant="outline" className="w-full py-3 h-auto rounded-xl font-semibold border-gray-300">View All Products</Button>

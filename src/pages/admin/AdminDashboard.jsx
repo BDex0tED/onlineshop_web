@@ -32,7 +32,7 @@ export const AdminDashboard = () => {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this product?')) return;
-    
+
     try {
       await api.deleteProduct(id);
       setProducts(prev => prev.filter(p => String(p.id) !== String(id)));
@@ -108,7 +108,7 @@ export const AdminDashboard = () => {
                         <Link to={`/admin/products/${product.id}/edit`} className="text-blue-600 hover:text-white bg-blue-50 hover:bg-blue-600 p-2.5 rounded-lg transition-colors border border-blue-100 hover:border-blue-600 shadow-sm">
                           <Edit className="h-4 w-4" />
                         </Link>
-                        <button 
+                        <button
                           onClick={() => handleDelete(product.id)}
                           className="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 p-2.5 rounded-lg transition-colors border border-red-100 hover:border-red-600 shadow-sm focus:outline-none"
                         >
